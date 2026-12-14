@@ -47,7 +47,8 @@ def formula_main() -> int:
     payload = formula_bytes()
     formula = formula_checked(payload)
     formula_deliver(payload)
-    sys.stdout.write(formula + "\n")
+    # One display newline; sellers copy the formula, not the newline.
+    sys.stdout.write(formula.rstrip("\n") + "\n")
     return 0
 
 
